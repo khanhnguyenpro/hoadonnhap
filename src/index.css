@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-serif: "Source Serif 4", "Times New Roman", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-titan-blue: #0e5a9e;
+  --color-titan-red: #d61f26;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #f1f5f9;
+    color: #0f172a;
+  }
+
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
+}
+
+.invoice-sheet-paper {
+  box-shadow:
+    0 1px 3px rgba(15, 23, 42, 0.06),
+    0 12px 32px -12px rgba(15, 23, 42, 0.12);
+}
+
+.invoice-print-table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.invoice-print-table th,
+.invoice-print-table td {
+  border: 1px solid #0f172a;
+}
+
+.invoice-input-ghost {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  transition: background-color 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.invoice-input-ghost:hover {
+  background-color: #f8fafc;
+  border-color: #cbd5e1;
+}
+
+.invoice-input-ghost:focus {
+  background-color: #ffffff;
+  border-color: #0e5a9e;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(14, 90, 158, 0.12);
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 8mm 10mm 8mm 10mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-block {
+    display: block !important;
+  }
+
+  .invoice-sheet-paper {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+
+  .invoice-input-ghost {
+    border-color: transparent !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .invoice-workspace-grid {
+    display: block !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  body.print-internal .print-internal-section {
+    display: block !important;
+    margin-top: 8px !important;
+    padding-top: 8px !important;
+    page-break-before: avoid;
+    break-before: avoid;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  body.print-internal .print-internal-table {
+    display: table !important;
+    width: 100% !important;
+    border-collapse: collapse !important;
+  }
+}

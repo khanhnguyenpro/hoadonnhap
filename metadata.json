@@ -1,0 +1,6 @@
+{
+  "name": "Hóa đơn nháp - Titan Materials",
+  "description": "Ứng dụng lập hóa đơn giá trị gia tăng nháp cho Công ty TNHH MTV Vật liệu Titan với tra cứu MST tự động, ghi chú đầu vào nội bộ và đối chiếu chuyển khoản.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
